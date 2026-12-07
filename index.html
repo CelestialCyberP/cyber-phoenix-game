@@ -691,6 +691,7 @@
                     <div class="val" id="goCpol" style="color:#00ff88;">0</div>
                 </div>
             </div>
+            <button id="reviveBtn" class="primary-btn gold" style="display:none; margin-bottom:10px;" onclick="reviveFlight()">🛡️ GUARDIAN REVIVE (CONTINUE)</button>
             <button class="primary-btn" onclick="startGame('free')">🔄 FLY AGAIN</button>
             <div class="menu-actions">
                 <button class="sec-btn" onclick="shareOnX()">𝕏 Share Score</button>
@@ -709,9 +710,10 @@
             <button class="modal-close" onclick="closeModal('tournamentModal')">✕</button>
             <h2 style="color:var(--gold); margin-bottom:12px;">🏆 Polygon Esports & $CPOL</h2>
 
-            <div class="tab-bar">
-                <button class="tab-btn active" id="tabQuick" onclick="switchTourneyTab('quick')">⚡ 3-Player (2x)</button>
-                <button class="tab-btn" id="tabDaily" onclick="switchTourneyTab('daily')">🏆 Daily Grand</button>
+            <div class="tab-bar" style="grid-template-columns:repeat(4,1fr);">
+                <button class="tab-btn active" id="tabQuick" onclick="switchTourneyTab('quick')">⚡ 3P (2x)</button>
+                <button class="tab-btn" id="tabDaily" onclick="switchTourneyTab('daily')">🏆 Daily</button>
+                <button class="tab-btn" id="tabTitan" onclick="switchTourneyTab('titan')">👑 $100K</button>
                 <button class="tab-btn" id="tabCpol" onclick="switchTourneyTab('cpol')">🪙 $CPOL & NFT</button>
             </div>
 
@@ -719,14 +721,15 @@
             <div id="paneQuick">
                 <div class="info-row">
                     <h4>⚡ Instant 3-Player Showdown (Winner Takes 2x!)</h4>
-                    <p>Select your entry tier on Polygon. Beat the other 2 pilots' scores in 1 flight to win 2x prize!</p>
+                    <p>Select your entry tier on Polygon ($1 to $500). Beat the other 2 pilots' scores in 1 flight to win 2x prize!</p>
                 </div>
-                <div class="tier-grid">
-                    <button class="tier-btn active" onclick="selectQuickTier(0, this)">$1<br><span style="color:#00ff88;">Win $2</span></button>
-                    <button class="tier-btn" onclick="selectQuickTier(1, this)">$5<br><span style="color:#00ff88;">Win $10</span></button>
-                    <button class="tier-btn" onclick="selectQuickTier(2, this)">$10<br><span style="color:#00ff88;">Win $20</span></button>
-                    <button class="tier-btn" onclick="selectQuickTier(3, this)">$25<br><span style="color:#00ff88;">Win $50</span></button>
-                    <button class="tier-btn" onclick="selectQuickTier(4, this)">$50<br><span style="color:#ffd700;">Win $100</span></button>
+                <div class="tier-grid" style="grid-template-columns:repeat(6,1fr);">
+                    <button class="tier-btn active" onclick="selectQuickTier(0, this)">$1<br><span style="color:#00ff88;">$2</span></button>
+                    <button class="tier-btn" onclick="selectQuickTier(1, this)">$5<br><span style="color:#00ff88;">$10</span></button>
+                    <button class="tier-btn" onclick="selectQuickTier(2, this)">$10<br><span style="color:#00ff88;">$20</span></button>
+                    <button class="tier-btn" onclick="selectQuickTier(3, this)">$50<br><span style="color:#00ff88;">$100</span></button>
+                    <button class="tier-btn" onclick="selectQuickTier(4, this)">$100<br><span style="color:#00ff88;">$200</span></button>
+                    <button class="tier-btn" onclick="selectQuickTier(5, this)">$500<br><span style="color:#ffd700;">$1K</span></button>
                 </div>
                 <div class="info-row" style="display:flex; justify-content:space-between; align-items:center;">
                     <div>
@@ -764,26 +767,54 @@
                 <button class="primary-btn gold" onclick="enterDailyTournament()">🏆 JOIN DAILY TOURNAMENT</button>
             </div>
 
-            <!-- TAB 3: $CPOL & NFTs -->
-            <div id="paneCpol" style="display:none;">
-                <div class="info-row">
-                    <h4>🪙 Cyber Phoenix Token ($CPOL)</h4>
-                    <p>Contract: <code style="color:#00f0ff; font-size:0.72rem; word-break:break-all;">0xb2D70f50fC052751234115a765b07DD7D4348e65</code></p>
-                    <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
-                        <a href="https://polygonscan.com/token/0xb2D70f50fC052751234115a765b07DD7D4348e65" target="_blank" class="sec-btn" style="padding:6px 10px; font-size:0.75rem;">🔍 PolygonScan</a>
-                        <a href="https://dapp.quickswap.exchange/swap?outputCurrency=0xb2D70f50fC052751234115a765b07DD7D4348e65" target="_blank" class="sec-btn" style="padding:6px 10px; font-size:0.75rem;">🔁 QuickSwap</a>
+            <!-- TAB 3: TITAN WHALE $100,000 ARENA -->
+            <div id="paneTitan" style="display:none;">
+                <div class="info-row" style="border-color:var(--gold); display:flex; gap:12px; align-items:center;">
+                    <img src="titan_sovereign_nft.jpg" alt="Titan Sovereign" style="width:64px; height:64px; border-radius:12px; object-fit:cover; border:2px solid var(--gold); flex-shrink:0;">
+                    <div>
+                        <h4>👑 TITAN WHALE ARENA — $100,000 GRAND PRIZE</h4>
+                        <p>30 Whale Slots • 1st Place: <b>$100,000</b> • Top 5 win the <b>$120 Titan Sovereign NFT</b> (15% Lifetime VIP Discount)!</p>
                     </div>
                 </div>
                 <div class="info-row">
-                    <h4>💎 NFT Power Passes (On-Chain Verified)</h4>
-                    <p id="nftStatusText">Connect your wallet to auto-detect your OpenSea NFTs (Turbo 2x, Quantum 2.3x, Sovereign 10% Discount, Guardian Shield).</p>
-                    <div style="margin-top:8px;">
-                        <a href="https://opensea.io/collection/celestial-cyber-phoenix-game" target="_blank" class="sec-btn" style="padding:6px 10px; font-size:0.75rem;">🌊 View on OpenSea</a>
+                    <h4>🎟️ Entry Fee</h4>
+                    <p><b>$5,000 (~62,500 POL)</b> • Titan Sovereign NFT holders get <b>15% OFF</b> automatically.</p>
+                </div>
+                <button class="primary-btn gold" onclick="enterTitanArena()">👑 ENTER TITAN WHALE ARENA</button>
+            </div>
+
+            <!-- TAB 4: $CPOL & ALL 7 NFTs -->
+            <div id="paneCpol" style="display:none;">
+                <div class="info-row">
+                    <div style="display:flex; gap:12px; align-items:center; margin-bottom:6px;">
+                        <img src="cpol_official_token_logo.jpg" alt="$CPOL" style="width:48px; height:48px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); flex-shrink:0;">
+                        <div>
+                            <h4>🪙 Cyber Phoenix Token ($CPOL) — 2T Supply</h4>
+                            <p style="color:#00ff88; font-weight:700;">✅ Contract Verified on Polygon</p>
+                        </div>
+                    </div>
+                    <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+                        <button onclick="addCpolToWallet()" class="sec-btn" style="padding:6px 10px; font-size:0.74rem; border-color:var(--gold);">🦊 Add $CPOL to MetaMask</button>
+                        <a href="https://dapp.quickswap.exchange/swap?outputCurrency=0xb2D70f50fC052751234115a765b07DD7D4348e65" target="_blank" class="sec-btn" style="padding:6px 10px; font-size:0.74rem;">🔁 QuickSwap</a>
+                        <a href="https://polygonscan.com/token/0xb2D70f50fC052751234115a765b07DD7D4348e65" target="_blank" class="sec-btn" style="padding:6px 10px; font-size:0.74rem;">🔍 PolygonScan</a>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <h4>💎 All Official NFT Passes (On-Chain Verified)</h4>
+                    <p id="nftStatusText" style="margin-bottom:8px;">Connect wallet to auto-detect owned NFTs:</p>
+                    <div id="allNftList" style="display:grid; gap:8px; font-size:0.76rem;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:10px;"><div style="display:flex;align-items:center;gap:10px;"><img src="champion_winner_nft.png" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid #ffd700;"><span><b>Champion NFT</b><br><small style="color:#94a3b8;">$40 • 10% Discount</small></span></div><a href="https://opensea.io/item/polygon/0xeac349f2d9cd45bfbb26f3da29783f286383c4f8/1" target="_blank" style="color:#00f0ff;font-weight:bold;" id="nftTag1">OpenSea ↗</a></div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:10px;"><div style="display:flex;align-items:center;gap:10px;"><img src="quantum_booster_nft.jpg" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid #d946ef;"><span><b>Quantum Overdrive</b><br><small style="color:#94a3b8;">$5 • 2.3x Score Boost</small></span></div><a href="https://opensea.io/item/polygon/0xeac349f2d9cd45bfbb26f3da29783f286383c4f8/2" target="_blank" style="color:#00f0ff;font-weight:bold;" id="nftTag2">OpenSea ↗</a></div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:10px;"><div style="display:flex;align-items:center;gap:10px;"><img src="turbo_booster_nft.jpg" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid #ff0077;"><span><b>Turbo Booster</b><br><small style="color:#94a3b8;">$3 • 2.0x Score Boost</small></span></div><a href="https://opensea.io/item/polygon/0xeac349f2d9cd45bfbb26f3da29783f286383c4f8/3" target="_blank" style="color:#00f0ff;font-weight:bold;" id="nftTag3">OpenSea ↗</a></div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:10px;"><div style="display:flex;align-items:center;gap:10px;"><img src="battle_pass_nft.jpg" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid #00f0ff;"><span><b>Battle Pass</b><br><small style="color:#94a3b8;">$10 • 5x 10% Off</small></span></div><a href="https://opensea.io/item/polygon/0xeac349f2d9cd45bfbb26f3da29783f286383c4f8/7" target="_blank" style="color:#00f0ff;font-weight:bold;" id="nftTag7">OpenSea ↗</a></div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:10px;"><div style="display:flex;align-items:center;gap:10px;"><img src="titan_sovereign_nft.jpg" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid #ffd700;"><span><b>Titan Sovereign</b><br><small style="color:#94a3b8;">$120 • 15% VIP Discount</small></span></div><a href="https://opensea.io/item/polygon/0xeac349f2d9cd45bfbb26f3da29783f286383c4f8/8" target="_blank" style="color:#ffd700;font-weight:bold;" id="nftTag8">OpenSea ↗</a></div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:10px;"><div style="display:flex;align-items:center;gap:10px;"><img src="proper_3d_founder_pass.jpg" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid #ffd700;"><span><b>Sovereign Founder</b><br><small style="color:#94a3b8;">$50 • 2.3x + 10% Off</small></span></div><a href="https://opensea.io/item/polygon/0x35b0188cf3b68f02c273392a9aff7c2ddb8e4ba0/3" target="_blank" style="color:#ffd700;font-weight:bold;" id="nftTagV2_3">OpenSea ↗</a></div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:10px;"><div style="display:flex;align-items:center;gap:10px;"><img src="guardian_aid_pass_uncropped.jpg" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid #00ff88;"><span><b>Guardian Aid Pass</b><br><small style="color:#94a3b8;">$50 • Free Revive</small></span></div><a href="https://opensea.io/item/polygon/0x35b0188cf3b68f02c273392a9aff7c2ddb8e4ba0/4" target="_blank" style="color:#00ff88;font-weight:bold;" id="nftTagV2_4">OpenSea ↗</a></div>
                     </div>
                 </div>
                 <div class="info-row">
                     <h4>🎁 5% Lifetime Referral Commission</h4>
-                    <p>Invite players & guilds — earn 5% on-chain commission on every tournament entry they make!</p>
+                    <p>Invite players & guilds — earn 5% on-chain POL on every tournament entry they make!</p>
                     <button class="sec-btn" style="margin-top:8px; width:100%;" onclick="copyRefLink()">📋 Copy My Referral Link</button>
                 </div>
             </div>
@@ -826,9 +857,12 @@
             { usd: 1, win: 2, pol: 12.5 },
             { usd: 5, win: 10, pol: 62.5 },
             { usd: 10, win: 20, pol: 125 },
-            { usd: 25, win: 50, pol: 312 },
-            { usd: 50, win: 100, pol: 625 }
+            { usd: 50, win: 100, pol: 625 },
+            { usd: 100, win: 200, pol: 1250 },
+            { usd: 500, win: 1000, pol: 6250 }
         ];
+        let hasGuardianNFT = false;
+        let usedReviveThisFlight = false;
         const DAILY_TIERS = [
             { usd: 1, win: 12, pol: 12.5 },
             { usd: 5, win: 50, pol: 62.5 },
@@ -876,10 +910,11 @@
                 const erc1155v2 = new ethers.Contract(NFT_CONTRACT_V2, ["function balanceOf(address,uint256) view returns (uint256)"], provider);
                 const cpol = new ethers.Contract(CPOL_CONTRACT, ["function balanceOf(address) view returns (uint256)"], provider);
 
-                const [b1, b2, b3, b8, bV2_3, bV2_4, cpolBal] = await Promise.all([
+                const [b1, b2, b3, b7, b8, bV2_3, bV2_4, cpolBal] = await Promise.all([
                     erc1155.balanceOf(addr, 1).catch(() => ethers.BigNumber.from(0)),
                     erc1155.balanceOf(addr, 2).catch(() => ethers.BigNumber.from(0)),
                     erc1155.balanceOf(addr, 3).catch(() => ethers.BigNumber.from(0)),
+                    erc1155.balanceOf(addr, 7).catch(() => ethers.BigNumber.from(0)),
                     erc1155.balanceOf(addr, 8).catch(() => ethers.BigNumber.from(0)),
                     erc1155v2.balanceOf(addr, 3).catch(() => ethers.BigNumber.from(0)),
                     erc1155v2.balanceOf(addr, 4).catch(() => ethers.BigNumber.from(0)),
@@ -891,23 +926,63 @@
                 else if (b3.gt(0)) { nftMultiplier = 2.0; perks.push('2.0x Boost'); }
 
                 if (b8.gt(0)) { nftDiscountPct = 15; perks.push('15% Titan Discount'); }
-                else if (b1.gt(0) || bV2_3.gt(0) || bV2_4.gt(0)) { nftDiscountPct = 10; perks.push('10% Pass Discount'); }
+                else if (b1.gt(0) || b7.gt(0) || bV2_3.gt(0) || bV2_4.gt(0)) { nftDiscountPct = 10; perks.push('10% Pass Discount'); }
+
+                if (bV2_4.gt(0)) { hasGuardianNFT = true; perks.push('Guardian Free Revive'); }
+
+                const markOwned = (id, owned) => {
+                    const tag = document.getElementById(id);
+                    if (tag && owned) { tag.innerText = 'OWNED ✅'; tag.style.color = '#00ff88'; }
+                };
+                markOwned('nftTag1', b1.gt(0));
+                markOwned('nftTag2', b2.gt(0));
+                markOwned('nftTag3', b3.gt(0));
+                markOwned('nftTag7', b7.gt(0));
+                markOwned('nftTag8', b8.gt(0));
+                markOwned('nftTagV2_3', bV2_3.gt(0));
+                markOwned('nftTagV2_4', bV2_4.gt(0));
 
                 const formattedCpol = Number(ethers.utils.formatUnits(cpolBal, 18)).toLocaleString(undefined, { maximumFractionDigits: 0 });
                 const el = document.getElementById('nftStatusText');
                 if (el) {
-                    el.innerHTML = `<strong style="color:#00ff88;">Wallet Connected!</strong><br>$CPOL Balance: <b>${formattedCpol} CPOL</b><br>Active Perks: <b>${perks.length ? perks.join(' • ') : 'Standard Pilot'}</b>`;
+                    el.innerHTML = `<strong style="color:#00ff88;">Wallet Connected!</strong> • $CPOL: <b>${formattedCpol} CPOL</b><br>Active Perks: <b>${perks.length ? perks.join(' • ') : 'Standard Pilot'}</b>`;
                 }
                 updateQuickTierUI();
             } catch (e) {}
         }
 
         function switchTourneyTab(tab) {
-            ['quick', 'daily', 'cpol'].forEach(t => {
+            ['quick', 'daily', 'titan', 'cpol'].forEach(t => {
                 document.getElementById('pane' + t.charAt(0).toUpperCase() + t.slice(1)).style.display = t === tab ? 'block' : 'none';
                 document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('active', t === tab);
             });
             if (tab === 'daily') renderDailyLb();
+        }
+
+        async function enterTitanArena() {
+            const finalPol = (62500 * (1 - nftDiscountPct / 100)).toFixed(2);
+            if (!(await sendEntryTx(finalPol))) return;
+            closeModal('tournamentModal');
+            activeArenaMatch = { type: 'daily', tier: { usd: 5000, win: 100000 } };
+            startGame('daily');
+        }
+
+        async function addCpolToWallet() {
+            if (!window.ethereum) { alert('Open in MetaMask to add $CPOL token!'); return; }
+            try {
+                await window.ethereum.request({
+                    method: 'wallet_watchAsset',
+                    params: {
+                        type: 'ERC20',
+                        options: {
+                            address: CPOL_CONTRACT,
+                            symbol: 'CPOL',
+                            decimals: 18,
+                            image: 'https://celestialcyberp.github.io/cyber-phoenix-game/cpol_official_token_logo.jpg'
+                        }
+                    }
+                });
+            } catch (e) {}
         }
         function openTournamentTab(tab) { openModal('tournamentModal'); switchTourneyTab(tab); }
         function selectQuickTier(idx, btn) {
@@ -1511,7 +1586,7 @@
             document.getElementById('hud').classList.add('active');
             document.getElementById('arenaModeHud').innerText = mode === 'free' ? '' : (mode === 'quick' ? '• ⚡ 3P ARENA' : '• 🏆 TOURNAMENT');
 
-            score = 0; cpolCollected = 0; kills = 0; hp = 100;
+            score = 0; cpolCollected = 0; kills = 0; hp = 100; usedReviveThisFlight = false;
             combo = 0; multiplier = 1; feverTimer = 0; slowMoTimer = 0;
             shieldTimer = 120; rapidFireTimer = 0; pulseCooldown = 0;
             wave = 1; speed = 0.75; nextBossScore = 1500; lastWeaponTier = 1;
@@ -1558,7 +1633,24 @@
             document.getElementById('goBest').innerText = bestScore.toLocaleString();
             document.getElementById('goKills').innerText = kills;
             document.getElementById('goCpol').innerText = cpolCollected;
+            const revBtn = document.getElementById('reviveBtn');
+            if (revBtn) {
+                revBtn.style.display = (!usedReviveThisFlight && (hasGuardianNFT || final >= 1000)) ? 'block' : 'none';
+            }
             document.getElementById('gameOverScreen').classList.remove('hidden');
+        }
+
+        function reviveFlight() {
+            usedReviveThisFlight = true;
+            document.getElementById('gameOverScreen').classList.add('hidden');
+            document.getElementById('topBar').style.display = 'none';
+            document.getElementById('hud').classList.add('active');
+            enemies.forEach(en => scene.remove(en.mesh)); enemies = [];
+            enemyBullets.forEach(eb => scene.remove(eb.mesh)); enemyBullets = [];
+            hp = 100; shieldTimer = 240; isPlaying = true;
+            spawnShockwaveRing(phoenixGroup.position, 0xffd700);
+            showCallout('🛡️ GUARDIAN REVIVE!');
+            playSfx('power');
         }
 
         function backToMenu() {
